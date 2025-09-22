@@ -996,7 +996,8 @@ func main() {
 		}
 		lastX, lastY = x, y
 
-		if mouseMode == addControl {
+		switch mouseMode {
+		case addControl:
 			if contains(preview, x, y) {
 				_, _, w, h := controlToAdd.Bounds()
 				relX := x - preview.X()
@@ -1016,7 +1017,7 @@ func main() {
 				controlToAdd.SetBounds(relX, relY, w, h)
 			}
 			preview.Paint()
-		} else if mouseMode == idleMouse {
+		case idleMouse:
 			// See if the cursor is over the edge of the active control. In that
 			// case show the resize cursor and remember what to resize and in
 			// which direction.
@@ -1119,7 +1120,7 @@ func main() {
 					w.SetCursor(defaultCursor)
 				}
 			}
-		} else {
+		default:
 			// In this case we are dragging, update the relevant parts of the
 			// control being dragged.
 			dx := x - dragStartX
