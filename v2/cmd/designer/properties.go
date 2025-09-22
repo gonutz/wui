@@ -37,7 +37,7 @@ func commonPropertiesPlus(plus ...property) []property {
 }
 
 var properties = map[interface{}][]property{
-	wui.NewWindow(): []property{
+	wui.NewWindow(): {
 		// We do not use the outer bounds for a Window since that is usually not
 		// what the user wants. The inner size determines the layout of the
 		// controls, also different Windows versions will have differently sized
