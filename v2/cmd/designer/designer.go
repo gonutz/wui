@@ -1621,9 +1621,9 @@ func drawSlider(s *wui.Slider, d drawer) {
 		}
 		drawCursorArrow = func(offset int) {
 			d.Polygon([]wui.Point{
-				{int32(cursorCenter - 5), int32(y + 15)},
-				{int32(cursorCenter), int32(y + 15 + offset)},
-				{int32(cursorCenter + 5), int32(y + 15)},
+				{X: int32(cursorCenter - 5), Y: int32(y + 15)},
+				{X: int32(cursorCenter), Y: int32(y + 15 + offset)},
+				{X: int32(cursorCenter + 5), Y: int32(y + 15)},
 			}, cursorColor)
 		}
 
@@ -1661,9 +1661,9 @@ func drawSlider(s *wui.Slider, d drawer) {
 		}
 		drawCursorArrow = func(offset int) {
 			d.Polygon([]wui.Point{
-				{int32(x + 15), int32(cursorCenter - 5)},
-				{int32(x + 15 + offset), int32(cursorCenter)},
-				{int32(x + 15), int32(cursorCenter + 5)},
+				{X: int32(x + 15), Y: int32(cursorCenter - 5)},
+				{X: int32(x + 15 + offset), Y: int32(cursorCenter)},
+				{X: int32(x + 15), Y: int32(cursorCenter + 5)},
 			}, cursorColor)
 		}
 
